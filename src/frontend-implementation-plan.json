@@ -1,0 +1,531 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "FetOff routed 6-page site with II-gated plans, dashboard, and admin (white/grey, no images)",
+  "requirements": [
+    {
+      "id": "REQ-48",
+      "summary": "Convert the current single-page scroll layout into a routed 6-page site and update navbar/CTAs to use route navigation.",
+      "acceptanceCriteria": [
+        "Each of the 6 pages is accessible via a distinct route and via the navbar",
+        "No primary CTA relies on scroll-to-section behavior for core navigation",
+        "Directly visiting each route renders the expected page content"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace the single-page marketing composition with a router-based layout that registers routes for Home, AI Calculator, Subscription & Plans, User Dashboard/Profile, Our Kitchen & Quality, and Support & Community; ensure direct route visits render correct content."
+        },
+        {
+          "path": "frontend/src/components/marketing/Navbar.tsx",
+          "operation": "modify",
+          "description": "Update the navbar to use route links (not scrollToSection) for all primary navigation items and the primary CTA; include login/admin entry points only where required by gated features. Use shadcn-ui primitives where appropriate for consistent navigation UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/FooterSection.tsx",
+          "operation": "modify",
+          "description": "Replace scroll-based quick links with route navigation links matching the 6 routes; ensure footer CTAs do not rely on scroll-to-section behavior."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the Home page route content by composing existing marketing sections (as appropriate) and updating their CTAs to navigate to the Calculator and Plans routes instead of scrolling."
+        },
+        {
+          "path": "frontend/src/pages/CalculatorPage.tsx",
+          "operation": "create",
+          "description": "Create the AI Calculator page route that hosts the calculator form/results and a CTA to Plans."
+        },
+        {
+          "path": "frontend/src/pages/PlansPage.tsx",
+          "operation": "create",
+          "description": "Create the Subscription & Plans page route with the required three-plan selection UI, veg/non-veg toggle, and checkout form."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "create",
+          "description": "Create the User Dashboard/Profile page route as a gated paid dashboard container that renders the required dashboard layout and features."
+        },
+        {
+          "path": "frontend/src/pages/KitchenQualityPage.tsx",
+          "operation": "create",
+          "description": "Create the Our Kitchen & Quality page route with text + icons only content."
+        },
+        {
+          "path": "frontend/src/pages/SupportCommunityPage.tsx",
+          "operation": "create",
+          "description": "Create the Support & Community page route with WhatsApp outbound link CTA, FAQ, and text-only blog/recipe placeholders."
+        }
+      ]
+    },
+    {
+      "id": "REQ-49",
+      "summary": "Apply a clean white + subtle grey UI consistently and ensure the entire site renders no images or decorative textures.",
+      "acceptanceCriteria": [
+        "No page renders any raster or vector images (including decorative backgrounds)",
+        "All pages visually follow a white + subtle grey system with consistent components",
+        "Existing generated texture assets are not referenced by the UI"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Replace the current dark luxury theme tokens and global styling with a predominantly white background and subtle grey system; remove the global body background-image reference to the generated texture and any other image-based styling so no images are rendered."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Update Tailwind theme extensions/colors to align with the white/grey system used across the app and ensure shadcn-ui token usage remains consistent. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Remove or refactor any decorative/visual effects that rely on non-white backgrounds or image-like textures; update styling to match the white/grey design system (gradients are allowed if they are not image assets)."
+        },
+        {
+          "path": "frontend/src/components/sections/CalculatorSection.tsx",
+          "operation": "modify",
+          "description": "If this section remains used on the Home page, update styling to match the white/grey design system and ensure no decorative imagery is introduced (keep icons as text/lucide only)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-50",
+      "summary": "Ensure all user-facing copy across the entire site is English-only, neutral, and professional.",
+      "acceptanceCriteria": [
+        "No Hinglish or non-English UI strings appear in any page",
+        "No motivational/provocative phrasing is used in dashboard insights/forecasts"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Rewrite all hero text and CTAs into neutral, professional English (remove aggressive/motivational language) and update CTAs to use route navigation."
+        },
+        {
+          "path": "frontend/src/components/sections/PricingSection.tsx",
+          "operation": "modify",
+          "description": "Remove Hinglish and non-neutral plan wording (and/or stop using this section in favor of the dedicated Plans page); ensure any remaining marketing copy is neutral English only."
+        },
+        {
+          "path": "frontend/src/components/calculator/CalculatorForm.tsx",
+          "operation": "modify",
+          "description": "Review and update all labels, placeholders, validation errors, and button text to professional English-only phrasing."
+        },
+        {
+          "path": "frontend/src/components/calculator/ResultsPanel.tsx",
+          "operation": "modify",
+          "description": "Rewrite results copy to be neutral and professional; remove any provocative/motivational phrasing and ensure recommendations remain informational."
+        },
+        {
+          "path": "frontend/src/pages/KitchenQualityPage.tsx",
+          "operation": "modify",
+          "description": "Ensure all Kitchen & Quality content is neutral, professional, English-only."
+        },
+        {
+          "path": "frontend/src/pages/SupportCommunityPage.tsx",
+          "operation": "modify",
+          "description": "Ensure all Support & Community content (WhatsApp CTA label, FAQs, SEO placeholders) is English-only, neutral, and professional."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Ensure all dashboard labels, tooltips, disclaimers, and computed insights are English-only and neutral (no motivational phrasing)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-51",
+      "summary": "Implement the AI Calculator as its own page with required inputs, results, plan recommendation, and CTA to Plans; usable without login with prompt that saving requires login.",
+      "acceptanceCriteria": [
+        "Calculator can be used while logged out and produces results",
+        "Results view includes a plan recommendation and a CTA that navigates to Subscription & Plans",
+        "When logged out, UI indicates that saving/continuing to subscription requires sign-in"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CalculatorPage.tsx",
+          "operation": "modify",
+          "description": "Implement the calculator page UI: collect age/weight/height/activity level/goal inputs, display BMI/BMR/TDEE/ideal weight/macro targets/hydration target, show a plan recommendation, and provide a CTA that navigates to the Plans route; show a clear login prompt for saving when the user is logged out."
+        },
+        {
+          "path": "frontend/src/components/calculator/CalculatorForm.tsx",
+          "operation": "modify",
+          "description": "Adapt the calculator form to match the required input set (age, weight, height, activity level, goal) and remove any scroll-to-results behavior that assumes a single-page layout."
+        },
+        {
+          "path": "frontend/src/components/calculator/ResultsPanel.tsx",
+          "operation": "modify",
+          "description": "Update the results panel so its primary CTA navigates to the Plans route (not scrollToSection) and ensure displayed content includes the required metrics and plan recommendation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-52",
+      "summary": "Create a Subscription & Plans page with exactly three plans, veg/non-veg toggle, checkout form (address + meal times), and persist as a pending order for logged-in users (no external payments).",
+      "acceptanceCriteria": [
+        "The page shows exactly 3 plan cards with selectable state",
+        "User can choose Veg or Non-Veg",
+        "Form includes delivery place/address and breakfast/lunch/dinner time inputs",
+        "Submitting creates/updates a pending subscription/order tied to the logged-in principal",
+        "If not logged in, user is prompted to sign in before persistence"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/PlansPage.tsx",
+          "operation": "modify",
+          "description": "Implement the Plans page with exactly three selectable plan cards (Weekly Trial, 15-Days Start, Monthly Transformation), a veg vs non-veg toggle, and a checkout form collecting delivery place/address plus breakfast/lunch/dinner time preferences; on submit, require Internet Identity login before calling backend persistence capability to create/update a pending subscription/order. Use shadcn-ui Card/Form/Input/Toggle/Switch/Button components to ensure consistent UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useActor.ts",
+          "operation": "modify",
+          "description": "Ensure the actor is used consistently from the Plans page for authenticated persistence, and that auth changes invalidate cached plan/subscription queries (keep behavior aligned with Internet Identity gating)."
+        },
+        {
+          "path": "frontend/src/hooks/useInternetIdentity.ts",
+          "operation": "modify",
+          "description": "Ensure login/logout flows can be triggered from gated CTAs (Plans checkout) and that logged-out state is handled cleanly for persistence attempts (no silent failures)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-53",
+      "summary": "Implement Internet Identity gated access rules for persistence, paid dashboard access (requires active subscription), and admin access.",
+      "acceptanceCriteria": [
+        "Logged-out users can view Home/Calculator/Plans pages but cannot persist data",
+        "Dashboard route blocks access unless logged in with an active subscription",
+        "Blocked dashboard state provides a clear explanation and navigates to Plans"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Add a reusable Internet Identity login/logout button using the existing authentication hooks so that gated pages can prompt sign-in. Use shadcn-ui Button styling conventions for consistency. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/RequireAuth.tsx",
+          "operation": "create",
+          "description": "Create a small route-guard wrapper for authenticated-only UI flows (persistence areas) that renders an English-only explanation and a login CTA when logged out; integrate with the existing Internet Identity context."
+        },
+        {
+          "path": "frontend/src/components/auth/RequireActiveSubscription.tsx",
+          "operation": "create",
+          "description": "Create a route-guard wrapper for the Dashboard route that blocks access unless logged in and the user has an active subscription record; render an English-only access explanation and a link/button to the Plans route when blocked."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Wrap the Dashboard page content using the active-subscription guard and ensure blocked state includes a clear explanation and a route link to Plans."
+        },
+        {
+          "path": "frontend/src/pages/PlansPage.tsx",
+          "operation": "modify",
+          "description": "Gate persistence actions (creating/updating pending subscription/order) behind login; when logged out, show a clear sign-in requirement and avoid attempting persistence."
+        }
+      ]
+    },
+    {
+      "id": "REQ-54",
+      "summary": "Build the paid User Dashboard/Profile page with a 3-column layout and personalize using saved calculator output as baseline.",
+      "acceptanceCriteria": [
+        "Dashboard layout consistently renders 3 columns on desktop and collapses responsively on smaller screens",
+        "Baseline metrics shown on dashboard reflect the latest saved calculator profile for that user"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Implement the paid dashboard layout with three columns (Left=Stats, Center=Today’s Nutrition, Right=Progress), responsive collapse on smaller screens, and baseline personalization sourced from the latest saved calculator profile (via backend actor reads). Use shadcn-ui layout primitives (Card, Tabs where helpful) for consistent card/input styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/dashboard/DashboardLayout.tsx",
+          "operation": "create",
+          "description": "Create a composed dashboard layout component that renders the required three-column structure and slots for the major dashboard segments; ensure it is used by DashboardPage (no orphan component)."
+        },
+        {
+          "path": "frontend/src/components/dashboard/BaselineProfileSummaryCard.tsx",
+          "operation": "create",
+          "description": "Create a baseline profile summary card that displays the user’s saved BMI/BMR/TDEE and related baseline metrics; render within the Left/Stats column and source data from backend reads when available."
+        }
+      ]
+    },
+    {
+      "id": "REQ-55",
+      "summary": "Implement dashboard segments: Health Score Card, Weight Loss Forecast (trend only, no dates), Personalized Macro Bucket, and Deficiencies prediction (rule-based, non-medical).",
+      "acceptanceCriteria": [
+        "Health Score Card renders BMI category plus BMR/TDEE and a labeled non-medical metabolic age heuristic",
+        "Forecast view shows progress/trend without any target date display",
+        "Macro Bucket shows P/C/F targets and a meal size range",
+        "Deficiency predictions are clearly labeled as non-medical and are rule-based"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/dashboard/HealthScoreCard.tsx",
+          "operation": "create",
+          "description": "Implement the Current Health Score Card UI showing BMI analysis, BMR/TDEE summary, and a clearly labeled 'Metabolic Age (non-medical estimate)' field; source values from backend reads when available and keep language neutral."
+        },
+        {
+          "path": "frontend/src/components/dashboard/WeightTrendForecast.tsx",
+          "operation": "create",
+          "description": "Implement a weight trend/progress visualization that shows recent trend only and explicitly avoids target/special dates; render within the Right/Progress column."
+        },
+        {
+          "path": "frontend/src/components/dashboard/MacroBucketCard.tsx",
+          "operation": "create",
+          "description": "Implement the Personalized Macro Bucket UI to display protein/carbs/fats targets and a meal size range; source from backend personalization reads when available."
+        },
+        {
+          "path": "frontend/src/components/dashboard/DeficiencyPredictionsCard.tsx",
+          "operation": "create",
+          "description": "Implement a rule-based, non-medical 'Health Deficiencies (non-medical)' predictions card; ensure labeling is clear and copy is neutral and professional."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Wire the four major segment components into the Dashboard page within the 3-column layout; ensure the forecast section does not display any dates."
+        }
+      ]
+    },
+    {
+      "id": "REQ-56",
+      "summary": "Add daily tracking on the dashboard for macro breakdown and hydration, and persist per user.",
+      "acceptanceCriteria": [
+        "User can enter/update daily macro values and see target vs achieved",
+        "UI shows P/C/F plus fiber and sugar with a clear 0g indicator when zero",
+        "Hydration increment button increases today’s glass count and persists on refresh"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/dashboard/DailyMacrosTracker.tsx",
+          "operation": "create",
+          "description": "Create a daily macro breakdown UI for logged-in subscribed users: target vs achieved calories, protein/carbs/fats, fiber, and sugar with a clear 'Sugar: 0g' indicator when applicable; persist per principal (cleared on logout) and compute neutral display values."
+        },
+        {
+          "path": "frontend/src/components/dashboard/HydrationTracker.tsx",
+          "operation": "create",
+          "description": "Create a hydration tracker UI with a button to increment intake by 1 glass toward the daily goal derived from calculator hydration target; persist per principal (cleared on logout) and keep copy neutral."
+        },
+        {
+          "path": "frontend/src/lib/storage/perPrincipalStorage.ts",
+          "operation": "create",
+          "description": "Implement a small per-principal storage helper (e.g., local persistence keyed by the authenticated principal) to support 'persists on refresh' for daily tracking while ensuring no tracking is stored for logged-out users."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "modify",
+          "description": "On logout, clear cached per-principal tracking state (and React Query cache as appropriate) to satisfy the 'persistence requires login' rule described by the authorization component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Wire DailyMacrosTracker and HydrationTracker into the Center/Today’s Nutrition column and ensure they are only visible/usable when the dashboard access rules are satisfied."
+        }
+      ]
+    },
+    {
+      "id": "REQ-57",
+      "summary": "Add progress and interaction features to the dashboard (weight log, measurements, energy meter, supplements checklist, meals text entries, meal swap request, star rating) and persist per user.",
+      "acceptanceCriteria": [
+        "Weight entries persist and render a recent trend visualization",
+        "Waist and chest measurements are stored with weekly granularity",
+        "Energy meter selection persists per day",
+        "Supplement checklist includes at least one default item and can be marked complete for the day",
+        "Meals are text-only with quantity/description fields and no image UI exists",
+        "Meal swap request and star rating are stored for the applicable day"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/dashboard/WeightLog.tsx",
+          "operation": "create",
+          "description": "Implement weight log inputs and a simple recent trend visualization for the Progress column; persist per principal and ensure UI remains text/graph-only (no images)."
+        },
+        {
+          "path": "frontend/src/components/dashboard/MeasurementsWeekly.tsx",
+          "operation": "create",
+          "description": "Implement weekly waist/chest measurement inputs with week-based grouping and persisted history per principal."
+        },
+        {
+          "path": "frontend/src/components/dashboard/EnergyMeter.tsx",
+          "operation": "create",
+          "description": "Implement a daily energy meter input (High/Medium/Low) with per-day persistence per principal and neutral labeling."
+        },
+        {
+          "path": "frontend/src/components/dashboard/SupplementChecklist.tsx",
+          "operation": "create",
+          "description": "Implement an in-app supplements checklist with at least one default reminder (e.g., 'Multivitamin after lunch'); allow marking complete for the day and persist per principal."
+        },
+        {
+          "path": "frontend/src/components/dashboard/MealsLog.tsx",
+          "operation": "create",
+          "description": "Implement text-only meal details entries for breakfast/lunch/dinner with description + quantity fields (no upload/display of images anywhere) and persist per principal."
+        },
+        {
+          "path": "frontend/src/components/dashboard/MealSwapRequest.tsx",
+          "operation": "create",
+          "description": "Implement a next-day meal swap request input (text-only) persisted for the applicable day per principal."
+        },
+        {
+          "path": "frontend/src/components/dashboard/MealFeedbackStars.tsx",
+          "operation": "create",
+          "description": "Implement a 1–5 star meal feedback rating input for the day (text/icon UI only) and persist per principal."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Wire the progress/interaction components into the 3-column dashboard layout (Stats/Today’s Nutrition/Progress) ensuring everything is gated and text-only where required."
+        }
+      ]
+    },
+    {
+      "id": "REQ-58",
+      "summary": "Add an Education Corner / Daily Tip section that rotates from a built-in list and persists the shown tip for the day per user.",
+      "acceptanceCriteria": [
+        "A single tip is shown for the current day and does not change on refresh",
+        "Tips rotate across days from a predefined list",
+        "Tip content is neutral and professional"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/dashboard/DailyTipCard.tsx",
+          "operation": "create",
+          "description": "Implement an Education Corner / Daily Tip card that shows one neutral professional English tip per day chosen from a small built-in list; persist the selected tip for that day per principal so it remains stable on refresh."
+        },
+        {
+          "path": "frontend/src/lib/tips/dailyTips.ts",
+          "operation": "create",
+          "description": "Add a small built-in rotating list of neutral, professional English daily tips to drive the Education Corner."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Place DailyTipCard within the dashboard (typically in the Center or Left column) and ensure it is only shown when access rules are met."
+        }
+      ]
+    },
+    {
+      "id": "REQ-59",
+      "summary": "Add a 'What I Saved' dashboard insights section computed from tracked data with neutral phrasing, including sugar avoided indicator.",
+      "acceptanceCriteria": [
+        "Insights compute from the user’s persisted tracking data",
+        "Sugar avoided indicator is shown when sugar logged is zero/low, using neutral phrasing",
+        "No target dates or motivational language appears in this section"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/dashboard/WhatISavedInsights.tsx",
+          "operation": "create",
+          "description": "Implement a 'What I Saved' insights card that computes neutral insights from the user’s persisted daily tracking (e.g., estimated calories saved vs target, approximate fat-equivalent estimate, and a sugar avoided indicator when sugar is zero/low); ensure no motivational language and no dates appear."
+        },
+        {
+          "path": "frontend/src/lib/insights/computeInsights.ts",
+          "operation": "create",
+          "description": "Add pure helper functions to compute neutral insights (calories saved, approximate fat-equivalent, sugar avoided indicator) from persisted daily tracking inputs."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Wire the WhatISavedInsights section into the dashboard and ensure it uses persisted tracking data from the per-principal storage helper."
+        }
+      ]
+    },
+    {
+      "id": "REQ-60",
+      "summary": "Implement Pause/Resume subscription controls on the dashboard and persist subscription status changes for admin visibility.",
+      "acceptanceCriteria": [
+        "User can pause and resume their subscription from the dashboard/profile",
+        "Subscription status changes persist and are reflected in admin views"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/dashboard/SubscriptionControls.tsx",
+          "operation": "create",
+          "description": "Add Pause/Resume subscription controls for subscribed users that call the backend capability to update subscription status; show current status clearly and use neutral copy. Use shadcn-ui Button/Badge components for consistent UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Wire SubscriptionControls into the dashboard profile area and ensure it is only available when logged in with an active subscription."
+        },
+        {
+          "path": "frontend/src/pages/AdminPage.tsx",
+          "operation": "modify",
+          "description": "Ensure the admin subscription list UI reflects status changes (Active/Paused/etc.) by refetching/admin-refreshing data after user updates."
+        }
+      ]
+    },
+    {
+      "id": "REQ-61",
+      "summary": "Create an Our Kitchen & Quality page that is strictly text + icons only and communicates hygiene/quality proof points and certifications in neutral English.",
+      "acceptanceCriteria": [
+        "Page contains no images or video embeds",
+        "Content includes hygiene/ingredients/certification proof points in neutral English"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/KitchenQualityPage.tsx",
+          "operation": "modify",
+          "description": "Implement Kitchen & Quality page content with text and icon components only (e.g., lucide-react icons); include neutral English hygiene/quality/certification proof points (e.g., FSSAI) and ensure no images/videos are rendered."
+        },
+        {
+          "path": "frontend/src/components/marketing/Navbar.tsx",
+          "operation": "modify",
+          "description": "Ensure navbar includes a route link to the Our Kitchen & Quality page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-62",
+      "summary": "Create a Support & Community page with WhatsApp outbound link CTA, FAQ section, and text-only blog/recipes placeholders for SEO.",
+      "acceptanceCriteria": [
+        "WhatsApp CTA is a simple outbound link",
+        "FAQs render as an expandable or clearly separated Q/A list",
+        "Blog/recipes area exists as text-based placeholders (no images)"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SupportCommunityPage.tsx",
+          "operation": "modify",
+          "description": "Implement Support & Community page with (a) a WhatsApp chat CTA as an outbound link, (b) an FAQ section rendered as an accordion or clearly separated Q/A list using shadcn-ui Accordion, and (c) text-only placeholders for recipes/blog SEO content; ensure no images. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/marketing/Navbar.tsx",
+          "operation": "modify",
+          "description": "Ensure navbar includes a route link to the Support & Community page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-63",
+      "summary": "Implement an Internet Identity gated Admin Panel allowing admin to view daily orders/subscriptions, delivery preferences, dispatch list, and subscription status/expiry.",
+      "acceptanceCriteria": [
+        "Admin route is not accessible without login and admin authorization",
+        "Admin can view a list of orders/subscriptions with delivery place/address and breakfast/lunch/dinner times",
+        "Admin can view subscription status and expiry information",
+        "Dispatch list view is available for a selected day"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AdminPage.tsx",
+          "operation": "create",
+          "description": "Create an Admin Panel page that is gated by Internet Identity login and admin authorization (using backend role checks) and renders: (1) a list of orders/subscriptions including delivery address and breakfast/lunch/dinner times, (2) subscription status and expiry info, and (3) a dispatch list view filterable by selected day. Use shadcn-ui Table, Tabs, and Date/Select inputs where helpful for consistent UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/RequireAdmin.tsx",
+          "operation": "create",
+          "description": "Create an admin-only guard wrapper that blocks access unless logged in and authorized as admin; display an English-only access denied explanation when blocked."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register the Admin route and wrap it with the admin guard so it is not accessible without login and admin authorization."
+        },
+        {
+          "path": "frontend/src/components/marketing/Navbar.tsx",
+          "operation": "modify",
+          "description": "Add an Admin navigation entry that only appears for authorized admins (based on role checks) and uses route navigation."
+        }
+      ]
+    }
+  ]
+}

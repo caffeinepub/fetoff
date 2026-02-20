@@ -1,0 +1,171 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-03T14:50:03.688Z",
+  "summary": "The diff implements TanStack Router navigation with the requested customer pages plus an Admin route, adds a white/grey design system, and introduces substantial dashboard, plans, calculator, and admin UI scaffolding with backend types and query hooks. However, multiple dashboard functional requirements (forecast, deficiencies, persistence, insights, measurements/energy) and key plan/checkout and calculator output details are missing or only partially implemented, and some copy appears non-neutral. There are also unrequested access-control/secret-token mechanics added to actor initialization.",
+  "missing_requirements": [
+    {
+      "id": "REQ-50",
+      "requirement": "Ensure all user-facing copy across the entire site is English-only, neutral, and professional (no motivational/provocative phrasing, including in dashboard insights/forecasts).",
+      "reason": "Several strings are motivational/marketing-like rather than neutral/professional (e.g., 'Transform Your Body', 'just results', 'Stay consistent...', 'We're here to help you succeed').",
+      "evidence": [
+        "frontend/src/components/sections/HeroSection.tsx",
+        "frontend/src/components/dashboard/DailyTipCard.tsx",
+        "frontend/src/pages/SupportCommunityPage.tsx"
+      ]
+    },
+    {
+      "id": "REQ-51",
+      "requirement": "Calculator results must include macro targets and hydration target, plus plan recommendation and CTA to Plans; usable while logged out with prompt that saving requires login.",
+      "reason": "Logged-out prompt exists and plan recommendation/CTA appear present, but results UI shown in diff does not display macro targets (protein/carbs/fats) or hydration target (e.g., water liters).",
+      "evidence": [
+        "frontend/src/pages/CalculatorPage.tsx",
+        "frontend/src/components/calculator/ResultsPanel.tsx",
+        "frontend/src/lib/calculator.ts"
+      ]
+    },
+    {
+      "id": "REQ-52",
+      "requirement": "Plans page checkout form must collect delivery place/address and meal timing preferences for breakfast/lunch/dinner; persist as a pending order/subscription record (no payment gateway).",
+      "reason": "UI collects only an 'address' field (no separate 'delivery place'), and the implementation appears to create a subscription directly (navigate to dashboard with success 'Subscription created') rather than persisting a clearly 'pending' order/subscription record.",
+      "evidence": [
+        "frontend/src/pages/PlansPage.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-54",
+      "requirement": "Dashboard must use calculator output as baseline for personalization; baseline metrics reflect latest saved calculator profile for that user.",
+      "reason": "Some dashboard elements are hard-coded (macro targets, macro target placeholders, hydration target) rather than derived from the saved profile/calculator outputs.",
+      "evidence": [
+        "frontend/src/components/dashboard/MacroBucketCard.tsx",
+        "frontend/src/components/dashboard/DailyMacrosTracker.tsx",
+        "frontend/src/components/dashboard/HydrationTracker.tsx",
+        "frontend/src/components/dashboard/DashboardLayout.tsx"
+      ]
+    },
+    {
+      "id": "REQ-55",
+      "requirement": "Dashboard must include: (1) Health Score Card with BMI category + BMR/TDEE + labeled non-medical metabolic age heuristic, (2) Weight Loss Forecast (trend/progress only, no target dates), (3) Personalized Macro Bucket (P/C/F + meal size range), (4) Health Deficiencies prediction (rule-based, labeled non-medical).",
+      "reason": "HealthScoreCard shows BMI/BMR/TDEE/metabolic age but does not show BMI category; there is no Weight Loss Forecast component; no Health Deficiencies prediction component is present; Macro bucket exists but is static/hard-coded.",
+      "evidence": [
+        "frontend/src/components/dashboard/HealthScoreCard.tsx",
+        "frontend/src/components/dashboard/DashboardLayout.tsx",
+        "frontend/src/components/dashboard/MacroBucketCard.tsx"
+      ]
+    },
+    {
+      "id": "REQ-56",
+      "requirement": "Daily macro breakdown and hydration tracker must persist per user per day; hydration increment persists on refresh; hydration goal derived from calculator hydration target.",
+      "reason": "DailyMacrosTracker and HydrationTracker are purely local state with hard-coded targets and no persistence calls; hydration target is hard-coded (12 glasses / 'Target: 4 liters') rather than derived from calculator results.",
+      "evidence": [
+        "frontend/src/components/dashboard/DailyMacrosTracker.tsx",
+        "frontend/src/components/dashboard/HydrationTracker.tsx"
+      ]
+    },
+    {
+      "id": "REQ-57",
+      "requirement": "Persisted progress/interaction features: (a) weight log with recent trend view, (b) weekly waist/chest measurements, (c) daily energy meter, (d) supplement checklist persisted per day, (e) text-only meal details with quantities, (f) next-day meal swap request, (g) 1–5 star meal feedback rating.",
+      "reason": "Meal logging, meal swap request, and star rating have backend mutations; but WeightLog has no persistence/trend visualization; waist/chest weekly measurement inputs are not present; energy meter input is not present; supplement checklist is local-only (no persistence).",
+      "evidence": [
+        "frontend/src/components/dashboard/WeightLog.tsx",
+        "frontend/src/components/dashboard/SupplementChecklist.tsx",
+        "frontend/src/components/dashboard/DashboardLayout.tsx",
+        "frontend/src/components/dashboard/MealsLog.tsx",
+        "frontend/src/components/dashboard/MealSwapRequest.tsx",
+        "frontend/src/components/dashboard/MealFeedbackStars.tsx"
+      ]
+    },
+    {
+      "id": "REQ-58",
+      "requirement": "Education Corner / Daily Tip: show one tip per day from rotating built-in list and persist the displayed tip for that day for the user (does not change on refresh).",
+      "reason": "UI calls useGetDailyTip, but persistence/rotation guarantee cannot be confirmed from the truncated backend and truncated hooks; UI also includes a non-neutral fallback tip string.",
+      "evidence": [
+        "frontend/src/components/dashboard/DailyTipCard.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-59",
+      "requirement": "Add a 'What I Saved' insights section computing neutral insights from persisted tracking data, including sugar avoided indicator, with no motivational language and no target dates.",
+      "reason": "No dashboard component/section for 'What I Saved' insights is present in the layout.",
+      "evidence": [
+        "frontend/src/components/dashboard/DashboardLayout.tsx"
+      ]
+    },
+    {
+      "id": "REQ-63",
+      "requirement": "Admin panel must provide: view daily orders/subscriptions (with address/place and meal times), dispatch list for selected day, and subscription status/expiry per customer; gated by login + admin authorization.",
+      "reason": "Admin gating is present, and a subscriptions table exists, but no dispatch-list-by-day UI is evident in the shown AdminPage content; expiry display cannot be confirmed from the truncated table/content.",
+      "evidence": [
+        "frontend/src/pages/AdminPage.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Secret-token based access-control initialization via URL parameter ('caffeineAdminToken') and calling _initializeAccessControlWithSecret from the frontend actor hook.",
+      "reason": "BuildRequest specifies Internet Identity gating and admin authorization but does not request a secret-token URL parameter mechanism for initializing access control.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Gender input added to the calculator form.",
+      "reason": "REQ-51 specifies inputs (age, weight, height, activity level, goal) but does not request gender as an input.",
+      "evidence": [
+        "frontend/src/components/calculator/CalculatorForm.tsx",
+        "frontend/src/lib/calculator.ts"
+      ]
+    },
+    {
+      "description": "Scroll-to-results behavior after calculator submission (scrollIntoView) and presence of a scroll-margin utility class.",
+      "reason": "REQ-48 requires primary CTAs to use route navigation rather than scroll-to-section for core navigation; calculator auto-scroll to results was not requested.",
+      "evidence": [
+        "frontend/src/components/calculator/CalculatorForm.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/CalculatorPage.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/calculator/CalculatorForm.tsx",
+    "frontend/src/components/calculator/ResultsPanel.tsx",
+    "frontend/src/components/dashboard/DailyMacrosTracker.tsx",
+    "frontend/src/components/dashboard/DailyTipCard.tsx",
+    "frontend/src/components/dashboard/DashboardLayout.tsx",
+    "frontend/src/components/dashboard/HealthScoreCard.tsx",
+    "frontend/src/components/dashboard/HydrationTracker.tsx",
+    "frontend/src/components/dashboard/MacroBucketCard.tsx",
+    "frontend/src/components/dashboard/MealFeedbackStars.tsx",
+    "frontend/src/components/dashboard/MealSwapRequest.tsx",
+    "frontend/src/components/dashboard/MealsLog.tsx",
+    "frontend/src/components/dashboard/SubscriptionControls.tsx",
+    "frontend/src/components/dashboard/SupplementChecklist.tsx",
+    "frontend/src/components/dashboard/WeightLog.tsx",
+    "frontend/src/components/marketing/Navbar.tsx",
+    "frontend/src/components/sections/FooterSection.tsx",
+    "frontend/src/components/sections/HeroSection.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/calculator.ts",
+    "frontend/src/pages/AdminPage.tsx",
+    "frontend/src/pages/CalculatorPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/KitchenQualityPage.tsx",
+    "frontend/src/pages/PlansPage.tsx",
+    "frontend/src/pages/SupportCommunityPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

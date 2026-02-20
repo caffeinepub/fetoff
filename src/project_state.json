@@ -1,0 +1,775 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 21,
+  "summary": "Project scope for FetOff now includes a fuller product website beyond the calculator/dashboard: a 6-page customer journey (Home, AI Calculator, Subscription & Plans with checkout, Paid User Dashboard/Profile, Our Kitchen & Quality, Support & Community) plus an Admin Panel for orders and subscription management. Existing constraints remain: clean white UI with subtle grey details; dashboard copy must be neutral/professional English-only; weight-loss forecast must not show any special/target date; meals remain text-only (no meal images/uploads).",
+  "existing_features": [
+    {
+      "id": "IF-1",
+      "title": "Motoko backend canister scaffold",
+      "synonyms": [
+        "motoko-core",
+        "backend canister"
+      ],
+      "description": "Backend canister entrypoint and system IDL scaffolding for an Internet Computer dapp (Motoko), including generated DID artifacts wiring.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-2",
+      "title": "React + Vite + Tailwind frontend scaffold",
+      "synonyms": [
+        "initial-app",
+        "frontend scaffold"
+      ],
+      "description": "Frontend application skeleton with Vite, TypeScript, Tailwind CSS, PostCSS config, and base app bootstrapping.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-3",
+      "title": "shadcn/ui component library integrated",
+      "synonyms": [
+        "shadcn-ui",
+        "UI kit"
+      ],
+      "description": "shadcn/ui components and supporting utilities/hooks added (accordion, dialog, forms, navigation, etc.) with eslint rules and project configuration.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-4",
+      "title": "Marketing landing page sections",
+      "synonyms": [
+        "landing page",
+        "marketing site"
+      ],
+      "description": "Composable homepage sections implemented (Navbar, Hero, How It Works, Pricing, Testimonials, Trust Badges, Trial CTA, Disclaimer, Footer) with scroll/reveal utilities.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-5",
+      "title": "Calculator UI with results panel",
+      "synonyms": [
+        "calculator form",
+        "results panel"
+      ],
+      "description": "CalculatorSection with CalculatorForm and ResultsPanel components; client-side computation wired to recommendation/calculator libraries.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-6",
+      "title": "Calculator and recommendation logic modules",
+      "synonyms": [
+        "calculator lib",
+        "recommendation engine"
+      ],
+      "description": "Core client-side logic for calculating outputs and generating recommendations (frontend/src/lib/calculator.ts and recommendation.ts).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-7",
+      "title": "Internet Identity authentication hooks",
+      "synonyms": [
+        "II auth",
+        "useInternetIdentity"
+      ],
+      "description": "Frontend hooks for Internet Identity sign-in and auth state management.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-8",
+      "title": "Backend actor and query hooks",
+      "synonyms": [
+        "useActor",
+        "useQueries"
+      ],
+      "description": "Frontend bindings and hooks for interacting with the backend canister (actor setup, typed declarations, query helpers).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-9",
+      "title": "Client-side storage utility",
+      "synonyms": [
+        "StorageClient"
+      ],
+      "description": "Utility for persisting/retrieving client-side data (frontend/src/utils/StorageClient.ts).",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "IF-10",
+      "title": "Build template infrastructure and image tooling",
+      "synonyms": [
+        "build-template",
+        "image pipeline"
+      ],
+      "description": "Build-template workspace added with scripts for pruning/resize of images and generated asset handling, plus pnpm workspace configuration.",
+      "reqIds": [],
+      "version": 1
+    },
+    {
+      "id": "feature-convert-the-current-single-page-scroll-based-marketing-layout-into-a-routed-6-page-website-with-these-routes-home-ai-calculator-subscription-plans-user-dashboard-profile-our-kitchen-quality-support-community-update-the-navbar-and-all-primary-ctas-to-use-route-navigation-not-scroll-to-section",
+      "title": "Convert the current single-page scroll-based marketing layout into a routed 6-page website with these routes: Home, AI Calculator, Subscription & Plans, User Dashboard/Profile, Our Kitchen & Quality, Support & Community. Update the navbar and all primary CTAs to use route navigation (not scroll-to-section).",
+      "reqIds": [
+        "REQ-48"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-clean-predominantly-white-ui-with-subtle-grey-detailing-consistently-across-the-entire-frontend-backgrounds-typography-borders-cards-inputs-navbar-sections-and-buttons-and-remove-any-decorative-textures-imagery-usage-so-the-site-contains-no-images-at-all",
+      "title": "Apply a clean, predominantly white UI with subtle grey detailing consistently across the entire frontend (backgrounds, typography, borders, cards, inputs, navbar, sections, and buttons) and remove any decorative textures/imagery usage so the site contains no images at all.",
+      "reqIds": [
+        "REQ-49"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-all-user-facing-copy-across-the-entire-site-is-english-only-neutral-and-professional-including-calculator-results-plan-descriptions-dashboard-labels-kitchen-quality-content-support-content-and-admin-ui-labels",
+      "title": "Ensure all user-facing copy across the entire site is English-only, neutral, and professional (including calculator results, plan descriptions, dashboard labels, kitchen/quality content, support content, and admin UI labels).",
+      "reqIds": [
+        "REQ-50"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-ai-calculator-as-its-own-page-collect-user-inputs-age-weight-height-activity-level-goal-and-display-results-bmi-bmr-tdee-ideal-weight-macro-targets-hydration-target-plus-a-plan-recommendation-with-a-clear-cta-to-proceed-to-subscription-plans-allow-calculator-usage-without-login-but-show-a-clear-prompt-that-saving-requires-login",
+      "title": "Implement the AI Calculator as its own page: collect user inputs (age, weight, height, activity level, goal) and display results (BMI, BMR, TDEE, ideal weight, macro targets, hydration target) plus a plan recommendation, with a clear CTA to proceed to Subscription & Plans. Allow calculator usage without login, but show a clear prompt that saving requires login.",
+      "reqIds": [
+        "REQ-51"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-subscription-plans-page-with-exactly-three-plans-weekly-trial-15-days-start-monthly-transformation-a-veg-vs-non-veg-toggle-and-a-checkout-form-that-collects-delivery-place-address-and-user-entered-meal-timing-preferences-for-breakfast-lunch-dinner-persist-the-selection-as-a-pending-order-subscription-record-no-external-payment-gateway-integration",
+      "title": "Create a Subscription & Plans page with exactly three plans (Weekly Trial, 15-Days Start, Monthly Transformation), a veg vs non-veg toggle, and a checkout form that collects delivery place/address and user-entered meal timing preferences for breakfast/lunch/dinner. Persist the selection as a pending order/subscription record (no external payment gateway integration).",
+      "reqIds": [
+        "REQ-52"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-internet-identity-gated-access-rules-1-calculator-is-usable-while-logged-out-2-any-persistence-plans-subscription-status-dashboard-tracking-admin-requires-login-and-3-the-user-dashboard-profile-page-is-accessible-only-when-logged-in-and-when-the-user-has-an-active-subscription-record-otherwise-show-an-english-only-access-explanation-and-a-link-to-plans",
+      "title": "Implement Internet Identity gated access rules: (1) calculator is usable while logged out, (2) any persistence (plans, subscription status, dashboard tracking, admin) requires login, and (3) the User Dashboard/Profile page is accessible only when logged in AND when the user has an active subscription record; otherwise show an English-only access explanation and a link to Plans.",
+      "reqIds": [
+        "REQ-53"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-paid-user-dashboard-profile-live-transformation-tracker-page-with-a-3-column-layout-left-stats-center-today-s-nutrition-right-progress-using-calculator-output-as-the-baseline-for-personalization",
+      "title": "Build the paid User Dashboard/Profile (Live Transformation Tracker) page with a 3-column layout: Left = Stats, Center = Today’s Nutrition, Right = Progress, using calculator output as the baseline for personalization.",
+      "reqIds": [
+        "REQ-54"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-dashboard-s-four-major-segments-using-non-medical-rule-based-heuristics-where-applicable-1-current-health-score-card-bmi-analysis-bmr-tdee-summary-include-metabolic-age-as-a-non-medical-heuristic-2-weight-loss-forecast-showing-trend-progress-only-with-no-target-special-dates-3-personalized-macro-bucket-protein-carbs-fats-targets-and-meal-size-range-and-4-health-deficiencies-prediction-using-rule-based-non-medical-heuristics",
+      "title": "Implement the dashboard’s four major segments (using non-medical, rule-based heuristics where applicable): (1) Current Health Score Card (BMI analysis, BMR & TDEE summary; include Metabolic Age as a non-medical heuristic), (2) Weight Loss Forecast showing trend/progress only with no target/special dates, (3) Personalized Macro Bucket (protein/carbs/fats targets and meal size range), and (4) Health Deficiencies prediction using rule-based non-medical heuristics.",
+      "reqIds": [
+        "REQ-55"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-daily-tracking-features-to-the-dashboard-and-persist-them-per-user-daily-macro-breakdown-calories-target-vs-achieved-protein-carbs-fats-fiber-and-sugar-indicators-including-a-clear-sugar-0g-style-indicator-when-applicable-and-hydration-tracker-with-a-button-to-increment-intake-by-1-glass-toward-a-daily-goal-derived-from-calculator-hydration-target",
+      "title": "Add daily tracking features to the dashboard and persist them per user: daily macro breakdown (calories target vs achieved; protein/carbs/fats; fiber and sugar indicators including a clear 'Sugar: 0g' style indicator when applicable), and hydration tracker with a button to increment intake by 1 glass toward a daily goal derived from calculator hydration target.",
+      "reqIds": [
+        "REQ-56"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-progress-and-interaction-features-to-the-dashboard-and-persist-them-per-user-a-weight-log-with-a-simple-recent-trend-view-b-weekly-inch-measurements-inputs-for-waist-and-chest-c-daily-energy-meter-input-high-medium-low-d-supplement-reminders-as-an-in-app-checklist-with-at-least-one-default-reminder-e-g-multivitamin-after-lunch-e-meal-details-as-text-only-entries-with-quantities-for-breakfast-lunch-dinner-no-images-uploads-f-next-day-meal-swap-request-input-and-g-1-5-star-meal-feedback-rating-for-the-day",
+      "title": "Add progress and interaction features to the dashboard and persist them per user: (a) weight log with a simple recent trend view, (b) weekly inch measurements inputs for waist and chest, (c) daily energy meter input (High/Medium/Low), (d) supplement reminders as an in-app checklist with at least one default reminder (e.g., 'Multivitamin after lunch'), (e) meal details as text-only entries with quantities for breakfast/lunch/dinner (no images/uploads), (f) next-day meal swap request input, and (g) 1–5 star meal feedback rating for the day.",
+      "reqIds": [
+        "REQ-57"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-education-corner-daily-tip-section-on-the-dashboard-that-shows-one-neutral-english-only-tip-per-day-selected-from-a-small-built-in-rotating-list-and-persist-the-displayed-tip-for-that-day-for-the-user",
+      "title": "Add an Education Corner / Daily Tip section on the dashboard that shows one neutral, English-only tip per day selected from a small built-in rotating list, and persist the displayed tip for that day for the user.",
+      "reqIds": [
+        "REQ-58"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-what-i-saved-insights-section-on-the-dashboard-that-computes-neutral-english-only-insights-from-tracked-data-e-g-estimated-calories-saved-vs-target-and-an-approximate-fat-equivalent-estimate-including-a-sugar-avoided-indicator-based-on-logged-sugar-without-motivational-language",
+      "title": "Add a 'What I Saved' insights section on the dashboard that computes neutral, English-only insights from tracked data (e.g., estimated calories saved vs target and an approximate fat-equivalent estimate), including a sugar avoided indicator based on logged sugar, without motivational language.",
+      "reqIds": [
+        "REQ-59"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-subscription-controls-for-subscribed-users-pause-resume-subscription-status-from-the-dashboard-profile-and-persist-subscription-status-changes-per-user-for-admin-visibility",
+      "title": "Implement subscription controls for subscribed users: Pause/Resume subscription status from the dashboard/profile, and persist subscription status changes per user for admin visibility.",
+      "reqIds": [
+        "REQ-60"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-our-kitchen-quality-page-that-is-strictly-text-icons-only-no-images-videos-and-communicates-hygiene-quality-proof-points-and-certifications-e-g-fssai-using-neutral-english-copy",
+      "title": "Create an Our Kitchen & Quality page that is strictly text + icons only (no images/videos) and communicates hygiene/quality proof points and certifications (e.g., FSSAI) using neutral English copy.",
+      "reqIds": [
+        "REQ-61"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-support-community-page-that-includes-a-a-whatsapp-chat-cta-implemented-as-a-link-not-an-api-integration-b-an-faq-section-and-c-text-based-placeholders-for-healthy-recipes-blog-content-for-seo",
+      "title": "Create a Support & Community page that includes: (a) a WhatsApp chat CTA implemented as a link (not an API integration), (b) an FAQ section, and (c) text-based placeholders for healthy recipes/blog content for SEO.",
+      "reqIds": [
+        "REQ-62"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-admin-panel-internet-identity-gated-that-allows-an-admin-to-view-daily-orders-subscriptions-see-delivery-place-address-and-meal-timing-preferences-view-a-dispatch-list-and-view-subscription-status-expiry-for-each-customer",
+      "title": "Implement an Admin Panel (Internet Identity gated) that allows an admin to view daily orders/subscriptions, see delivery place/address and meal timing preferences, view a dispatch list, and view subscription status/expiry for each customer.",
+      "reqIds": [
+        "REQ-63"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Update site visual theme to clean white background with grey detailing (replace prior dark luxury direction)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add post-calculation User Profile/Dashboard as a 'Live Transformation Tracker' with 4 major segments (Health Score Card, Weight Loss Forecast, Macro-Bucket, Health Deficiencies prediction)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Dashboard: add Daily Macro-Breakdown (target vs achieved calories; P/C/F charts; fiber & zero-sugar indicators)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Dashboard: add Hydration Tracker with per-glass increment and daily target progress",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Dashboard: add Health Metrics & Progress tracking (weight graph, inch loss inputs, daily energy meter)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Dashboard: add Supplement reminders (e.g., multivitamin after lunch)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Dashboard: add Meal Swap request and meal feedback/reviews (star rating)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Dashboard: add Education Corner / Daily Tip notifications",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Dashboard: add 'What I Saved' dynamic insights (calories saved, fat equivalent, sugar avoided)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Dashboard: add 3-column visual layout (Left Stats / Center Today's Nutrition / Right Progress) and welcome/status widgets",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Dashboard: set all user-facing copy to neutral/professional English only (no motivational/provocative Hinglish)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Dashboard: remove meal photo/image support (no photo upload or display); keep meal quantity & details text-only",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Dashboard: Weight Loss Forecast should not include/show a specific target date",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Replace the current dark-luxury visual design system with a clean, predominantly white UI and subtle grey detailing across the entire site (backgrounds, text, borders, cards, inputs, buttons, navbar, and all sections), keeping the layout responsive and consistent.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Ensure all user-facing copy across the calculator results and the new dashboard is neutral, professional, and English-only (remove Hinglish/motivational/provocative phrasing).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Add a post-calculation User Profile/Dashboard page/area that becomes the 'Live Transformation Tracker' after the user completes the calculator, using a 3-column layout: Left = Stats, Center = Today's Nutrition, Right = Progress.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Implement the dashboard's four major segments using the calculator output as the baseline: (1) Current Health Score Card (BMI analysis, BMR & TDEE summary; include Metabolic Age as a non-medical heuristic), (2) Weight Loss Forecast showing only progress/trends without any specific target date, (3) Personalized Macro Bucket (protein/carbs/fats targets and meal size range), and (4) Health Deficiencies prediction using rule-based non-medical heuristics based on inputs such as activity level and goal.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Add Daily Macro-Breakdown tracking on the dashboard: show calories target vs achieved and show protein/carbs/fats breakdown plus fiber and sugar indicators (including a clear 'sugar: 0' style indicator when applicable).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Add a Hydration Tracker: provide a button/action to increment water intake by 1 glass and show progress toward a daily target derived from the calculator (e.g., liters/day converted into a glass target).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Add Health Metrics & Progress tracking: (a) weight tracking with a simple trend view for recent entries, (b) inch loss inputs for waist and chest (weekly update), and (c) a daily energy meter input (High/Medium/Low).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Add Supplement Reminders on the dashboard as in-app checklist/reminder items (no push notifications/email), with at least one default reminder (e.g., 'Multivitamin after lunch') that can be marked complete for the day.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-23",
+      "summary": "Add Meal Quantity & Details as text-only entries (no images and no uploads): allow listing meals (breakfast/lunch/dinner) with quantity/description fields, plus a Meal Swap request input for the next day and a meal feedback rating (e.g., 1–5 stars) for the current day.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Add an Education Corner / Daily Tip section on the dashboard that shows one neutral, English-only tip per day (can be selected from a small built-in rotating list), and persists the displayed tip for that day for the user.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-25",
+      "summary": "Add a 'What I Saved' insights section that computes and displays dynamic, English-only insights from the user's tracked data (e.g., estimated calories saved vs target and an equivalent fat estimate), including a sugar avoided indicator based on logged sugar (no motivational language).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Add backend data storage in the single Motoko actor to persist each authenticated user's calculator profile and all dashboard tracking entries (macros, hydration, weight, measurements, energy, supplements, meals, meal swap, ratings, daily tips) keyed by Internet Identity principal.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-27",
+      "summary": "Integrate the frontend dashboard with Internet Identity: require login to save/view dashboard tracking data; if not logged in, show a clear prompt to log in and allow calculator use without persistence.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-28",
+      "summary": "Define and implement a 6 main page website structure and navigation: Home, AI Calculator, Subscription & Plans, Paid User Dashboard/Profile, Our Kitchen & Quality, Support & Community (customer journey flow across these pages).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-29",
+      "summary": "Add a Subscription & Plans page that supports purchasing: plan cards (Weekly Trial, 15-Days Start, Monthly Transformation), veg vs non-veg toggle, delivery time-slot selection, and payment gateway integration (e.g., Razorpay/Paytm).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-30",
+      "summary": "Restrict the User Dashboard/Profile to paid users after login; include subscription controls like Pause/Resume for breaks/holidays.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-31",
+      "summary": "Add a Support & Community page with WhatsApp chat CTA, FAQs, and SEO content sections (blogs/healthy recipes).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-32",
+      "summary": "Add an Our Kitchen & Quality trust page showing hygiene/quality proof points (e.g., certifications like FSSAI, ingredient quality claims, kitchen media section).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-33",
+      "summary": "Add an Admin Panel to view daily orders, delivery/address dispatch list, and subscription expiry/status for each customer.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-34",
+      "summary": "Replace the current dark-luxury visual system with a clean, predominantly white UI and subtle grey detailing across the entire frontend (backgrounds, typography, borders, cards, inputs, navbar, sections, and buttons), while keeping the site responsive and visually consistent.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-35",
+      "summary": "Convert the app from the current single-page scroll layout into a 6-main-page website with navigation routes/pages: Home, AI Calculator, Subscription & Plans, User Dashboard/Profile, Our Kitchen & Quality, Support & Community; update the navbar and CTAs to navigate to these pages (not scroll-to-section).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-36",
+      "summary": "Ensure all user-facing copy across the entire site (including calculator, results, plans, dashboard, kitchen/quality, support, admin UI labels) is neutral, professional, and English-only (remove Hinglish/motivational/provocative phrasing).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-37",
+      "summary": "Create an AI Calculator page that collects user inputs (age, weight, height, activity, goal) and displays results (BMI, BMR, TDEE, ideal weight, macro targets, hydration target) and a plan recommendation, with a clear CTA to proceed to Subscription & Plans and/or to sign in to save results.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-38",
+      "summary": "Implement a Subscription & Plans page that shows three plans (Weekly Trial, 15-Days Start, Monthly Transformation), supports veg vs non-veg selection, collects delivery place/address and user-entered meal timing preferences for breakfast/lunch/dinner, and stores these plan selections as a pending subscription order in app state/backend (without integrating external payment gateways).",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-39",
+      "summary": "Add a paid-user User Dashboard/Profile page (Live Transformation Tracker) that is accessible only after Internet Identity login and only when the user has an active subscription record; otherwise show an English-only access explanation and a link to Plans.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-40",
+      "summary": "Implement the Dashboard's four major segments based on the calculator output as baseline: (1) Current Health Score Card (BMI analysis, BMR, TDEE, plus Metabolic Age as a non-medical heuristic), (2) Weight Loss Forecast showing only trend/progress (no special/target dates), (3) Personalized Macro Bucket (protein/carbs/fats targets and meal size range), and (4) Health Deficiencies predictions using rule-based non-medical heuristics (e.g., based on activity level and goal).",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-41",
+      "summary": "Add Daily Macro-Breakdown tracking on the dashboard: show calories target vs achieved and a protein/carbs/fats breakdown, plus fiber and sugar indicators (including a clear 'Sugar: 0g' style indicator when applicable). Persist daily entries per user.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-42",
+      "summary": "Add a Hydration Tracker on the dashboard with a button/action to increment intake by 1 glass; show progress toward a daily target derived from the calculator hydration target (liters/day converted into a glass goal). Persist today's hydration state per user.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-43",
+      "summary": "Add Health Metrics & Progress tracking on the dashboard: (a) weight log with a simple recent trend view, (b) weekly inch loss inputs for waist and chest, and (c) a daily energy meter input (High/Medium/Low). Persist all entries per user.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-44",
+      "summary": "Add Supplement Reminders to the dashboard as an in-app checklist for the current day (no push/email), with at least one default reminder (e.g., 'Multivitamin after lunch') and completion tracking per day per user.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-45",
+      "summary": "Add Meal Quantity & Details as text-only entries (no images/uploads): allow listing meals (breakfast/lunch/dinner) with quantity/description fields, include a Meal Swap request input for the next day, and include a meal feedback rating (1–5 stars) for the current day. Persist per user.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-46",
+      "summary": "Add an Education Corner / Daily Tip section on the dashboard that shows one neutral, English-only tip per day selected from a built-in rotating list and persists the displayed tip for that day per user.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-47",
+      "summary": "Add a 'What I Saved' insights section on the dashboard that computes and displays neutral, English-only insights from the user's tracked data (e.g., estimated calories saved vs target and an approximate fat-equivalent estimate), including a sugar avoided indicator based on logged sugar.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-48",
+      "summary": "Implement subscription controls for subscribed users: Pause/Resume subscription status from the dashboard/profile, and persist subscription status changes per user for admin visibility.",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-49",
+      "summary": "Create an Our Kitchen & Quality page that is strictly text + icons only (no images/videos) and communicates hygiene/quality proof points and certifications (e.g., FSSAI) using neutral English copy.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-50",
+      "summary": "Create a Support & Community page that includes: (a) a WhatsApp chat CTA implemented as a link (not an API integration), (b) an FAQ section, and (c) text-based sections for healthy recipes/blog content placeholders for SEO.",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-51",
+      "summary": "Implement an Admin Panel (Internet Identity gated) that allows an admin to: view daily orders/subscriptions, see delivery place/address and meal timing preferences, view a dispatch list, and view subscription status/expiry for each customer.",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-52",
+      "summary": "Implement Motoko backend persistence in the single main actor to store per-principal user profile (calculator results baseline), subscription/plan selections (including delivery place/address and meal times), dashboard daily tracking entries, and admin-readable order/subscription summaries.",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-53",
+      "summary": "Integrate the new pages with Internet Identity so that calculator usage is allowed without login, but any persistence (plans, subscription status, dashboard tracking, admin) requires login; show clear English-only prompts where login is required.",
+      "reqIds": [
+        "REQ-33"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-54",
+      "summary": "Convert the current single-page scroll layout into a 6-page routed website with these routes and purposes: Home, AI Calculator, Subscription & Plans, User Dashboard/Profile, Our Kitchen & Quality, Support & Community. Update all primary CTAs and navigation to use route navigation (not scroll-to-section).",
+      "reqIds": [
+        "REQ-34"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-55",
+      "summary": "Replace the current dark-luxury visual system with a clean, predominantly white UI and subtle grey detailing across the entire frontend (backgrounds, typography, borders, cards, inputs, navbar, and buttons). Remove any decorative background images/textures so the site contains no images at all.",
+      "reqIds": [
+        "REQ-35"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-56",
+      "summary": "Ensure all user-facing copy across the entire site is neutral, professional, and English-only, including calculator results, plan descriptions, dashboard labels, kitchen/quality content, support content, and admin UI labels.",
+      "reqIds": [
+        "REQ-36"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-57",
+      "summary": "Implement an AI Calculator page that collects user inputs (age, weight, height, activity level, goal, etc.) and shows results (BMI, BMR, TDEE, ideal weight, macro targets, hydration target) plus a plan recommendation, with a CTA to proceed to Subscription & Plans. Allow calculator usage without login, but show a clear prompt that saving requires login.",
+      "reqIds": [
+        "REQ-37"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-58",
+      "summary": "Implement a Subscription & Plans page with exactly three plans (Weekly Trial, 15-Days Start, Monthly Transformation), a veg vs non-veg toggle, and a checkout form that collects delivery place/address and user-entered meal timing preferences for breakfast/lunch/dinner. Persist the selection as a pending order/subscription record (no external payment gateway integration).",
+      "reqIds": [
+        "REQ-38"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-59",
+      "summary": "Add a paid-user-only User Dashboard/Profile page (Live Transformation Tracker) that is accessible only after Internet Identity login and only when the user has an active subscription record; otherwise show an English-only access explanation and a link to Plans.",
+      "reqIds": [
+        "REQ-39"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-60",
+      "summary": "Implement the dashboard’s four major segments using the calculator output as the baseline: (1) Current Health Score Card (BMI analysis, BMR, TDEE, plus Metabolic Age as a non-medical heuristic), (2) Weight Loss Forecast showing trend/progress only with no target/special dates, (3) Personalized Macro Bucket (protein/carbs/fats targets and meal size range), and (4) Health Deficiencies prediction using rule-based non-medical heuristics based on inputs such as activity level and goal.",
+      "reqIds": [
+        "REQ-40"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-61",
+      "summary": "Add daily tracking features to the dashboard and persist them per user: daily macro breakdown (calories target vs achieved; protein/carbs/fats; fiber and sugar indicators including a clear 'Sugar: 0g' style indicator when applicable), hydration tracker with per-glass increment toward a daily goal derived from calculator hydration target, and an education corner showing one neutral tip per day from a built-in rotating list with per-day persistence.",
+      "reqIds": [
+        "REQ-41"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-62",
+      "summary": "Add progress and interaction features to the dashboard and persist them per user: weight log with a simple recent trend view, weekly inch measurements inputs for waist and chest, a daily energy meter input (High/Medium/Low), supplement reminders as an in-app checklist (at least one default reminder), meal details as text-only entries with quantities for breakfast/lunch/dinner, a next-day meal swap request input, and a 1–5 star meal feedback rating for the day.",
+      "reqIds": [
+        "REQ-42"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-63",
+      "summary": "Add a 'What I Saved' insights section on the dashboard that computes neutral, English-only insights from tracked data (e.g., estimated calories saved vs target and an approximate fat-equivalent estimate), including a sugar avoided indicator based on logged sugar, without motivational language.",
+      "reqIds": [
+        "REQ-43"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-64",
+      "summary": "Create an Our Kitchen & Quality page that is strictly text + icons only (no images/videos) and communicates hygiene/quality proof points and certifications (e.g., FSSAI) using neutral English copy.",
+      "reqIds": [
+        "REQ-44"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-65",
+      "summary": "Create a Support & Community page that includes (a) a WhatsApp chat CTA implemented as a link (not an API integration), (b) an FAQ section, and (c) text-based placeholders for healthy recipes/blog content for SEO.",
+      "reqIds": [
+        "REQ-45"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-66",
+      "summary": "Implement an Admin Panel (Internet Identity gated) that allows an admin to view daily orders/subscriptions, see delivery place/address and meal timing preferences, view a dispatch list, and view subscription status/expiry for each customer.",
+      "reqIds": [
+        "REQ-46"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-67",
+      "summary": "Implement Motoko backend persistence in the single main actor to store per-principal user profile (calculator baseline), subscription/plan selections (including delivery place/address and meal times), dashboard daily tracking entries, and admin-readable order/subscription summaries. Integrate the frontend with the backend using the existing Internet Identity actor pattern; calculator remains usable without persistence when logged out.",
+      "reqIds": [
+        "REQ-47"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-84",
+      "summary": "Implement Motoko backend persistence in the single main actor to store per-principal user profile (calculator baseline), subscription/plan selections (including delivery place/address and meal times), dashboard daily tracking entries, and admin-readable order/subscription summaries.",
+      "reqIds": [
+        "REQ-64"
+      ],
+      "status": "pending"
+    }
+  ],
+  "architecturalNotes": [
+    "Project uses an Internet Computer architecture: a Motoko backend canister with DID declarations consumed by a React/Vite TypeScript frontend.",
+    "Frontend stack: Vite + React + Tailwind CSS + shadcn/ui component set; custom ESLint rules included for IC-specific constraints (e.g., provider requirements).",
+    "Frontend integrates Internet Identity via dedicated hooks and uses actor/query hooks for canister calls.",
+    "Build-template uses a pnpm workspace and includes scripts to resize/prune image assets; generated image assets are stored under frontend/public/assets/generated/.",
+    "Introduce a persistent user profile/dashboard state after calculator submission (to power transformation tracking, forecasts, and daily logs).",
+    "Dashboard should be text-only for meals (no meal photo upload/display).",
+    "All dashboard user-facing copy should be English-only and neutral/professional (no Hinglish or provocative motivational phrasing).",
+    "Weight-loss forecast UI should avoid displaying any specific target date.",
+    "Policy clarification: No images anywhere on the site, including the 'Our Kitchen & Quality' page (text/icons only; no kitchen photos/videos).",
+    "Checkout/plan selection clarification: customer will enter their own delivery address/place and breakfast/lunch/dinner timing preferences (free-form), not select from predefined time slots."
+  ],
+  "knownIssues": [
+    "Automated build attempt failed with an 'unable to implement/process request' error; implementation needs a retry or smaller scoped execution steps.",
+    "Repeated internal build/implementation failures occurred when attempting to complete the full website/dashboard scope end-to-end; likely requires smaller scoped execution steps or retries."
+  ],
+  "isFixRequest": false,
+  "generatedImages": [
+    {
+      "filename": "frontend/public/assets/generated/noise-texture.dim_1024x1024.png",
+      "description": "Generated noise texture asset used by the frontend styling/backgrounds.",
+      "targetWidth": 1024,
+      "targetHeight": 1024
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "FetOff",
+  "clarification_mode": "pro",
+  "clarification_rounds": 0,
+  "requiresBackendChanges": true,
+  "requiresFrontendChanges": true
+}

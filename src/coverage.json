@@ -1,0 +1,344 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-03T14:50:03.739Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 17,
+    "implemented": 16,
+    "items": [
+      {
+        "id": "REQ-48",
+        "summary": "Convert the current single-page scroll-based marketing layout into a routed 6-page website with these routes: Home, AI Calculator, Subscription & Plans, User Dashboard/Profile, Our Kitchen & Quality, Support & Community. Update the navbar and all primary CTAs to use route navigation (not scroll-to-section).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/marketing/Navbar.tsx",
+          "frontend/src/components/sections/FooterSection.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/CalculatorPage.tsx",
+          "frontend/src/pages/PlansPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/KitchenQualityPage.tsx",
+          "frontend/src/pages/SupportCommunityPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/components/marketing/Navbar.tsx",
+          "frontend/src/components/sections/FooterSection.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/CalculatorPage.tsx",
+          "frontend/src/pages/PlansPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/KitchenQualityPage.tsx",
+          "frontend/src/pages/SupportCommunityPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-49",
+        "summary": "Apply a clean, predominantly white UI with subtle grey detailing consistently across the entire frontend (backgrounds, typography, borders, cards, inputs, navbar, sections, and buttons) and remove any decorative textures/imagery usage so the site contains no images at all.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/sections/HeroSection.tsx",
+          "frontend/src/components/sections/CalculatorSection.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/sections/HeroSection.tsx"
+        ]
+      },
+      {
+        "id": "REQ-50",
+        "summary": "Ensure all user-facing copy across the entire site is English-only, neutral, and professional (including calculator results, plan descriptions, dashboard labels, kitchen/quality content, support content, and admin UI labels).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/sections/HeroSection.tsx",
+          "frontend/src/components/sections/PricingSection.tsx",
+          "frontend/src/components/calculator/CalculatorForm.tsx",
+          "frontend/src/components/calculator/ResultsPanel.tsx",
+          "frontend/src/pages/KitchenQualityPage.tsx",
+          "frontend/src/pages/SupportCommunityPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/sections/HeroSection.tsx",
+          "frontend/src/components/calculator/CalculatorForm.tsx",
+          "frontend/src/components/calculator/ResultsPanel.tsx",
+          "frontend/src/pages/KitchenQualityPage.tsx",
+          "frontend/src/pages/SupportCommunityPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-51",
+        "summary": "Implement the AI Calculator as its own page: collect user inputs (age, weight, height, activity level, goal) and display results (BMI, BMR, TDEE, ideal weight, macro targets, hydration target) plus a plan recommendation, with a clear CTA to proceed to Subscription & Plans. Allow calculator usage without login, but show a clear prompt that saving requires login.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/CalculatorPage.tsx",
+          "frontend/src/components/calculator/CalculatorForm.tsx",
+          "frontend/src/components/calculator/ResultsPanel.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/CalculatorPage.tsx",
+          "frontend/src/components/calculator/CalculatorForm.tsx",
+          "frontend/src/components/calculator/ResultsPanel.tsx"
+        ]
+      },
+      {
+        "id": "REQ-52",
+        "summary": "Create a Subscription & Plans page with exactly three plans (Weekly Trial, 15-Days Start, Monthly Transformation), a veg vs non-veg toggle, and a checkout form that collects delivery place/address and user-entered meal timing preferences for breakfast/lunch/dinner. Persist the selection as a pending order/subscription record (no external payment gateway integration).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/PlansPage.tsx",
+          "frontend/src/hooks/useActor.ts",
+          "frontend/src/hooks/useInternetIdentity.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/PlansPage.tsx",
+          "frontend/src/hooks/useActor.ts"
+        ]
+      },
+      {
+        "id": "REQ-53",
+        "summary": "Implement Internet Identity gated access rules: (1) calculator is usable while logged out, (2) any persistence (plans, subscription status, dashboard tracking, admin) requires login, and (3) the User Dashboard/Profile page is accessible only when logged in AND when the user has an active subscription record; otherwise show an English-only access explanation and a link to Plans.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/auth/LoginButton.tsx",
+          "frontend/src/components/auth/RequireAuth.tsx",
+          "frontend/src/components/auth/RequireActiveSubscription.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/PlansPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/PlansPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-54",
+        "summary": "Build the paid User Dashboard/Profile (Live Transformation Tracker) page with a 3-column layout: Left = Stats, Center = Today’s Nutrition, Right = Progress, using calculator output as the baseline for personalization.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/components/dashboard/DashboardLayout.tsx",
+          "frontend/src/components/dashboard/BaselineProfileSummaryCard.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/components/dashboard/DashboardLayout.tsx"
+        ]
+      },
+      {
+        "id": "REQ-55",
+        "summary": "Implement the dashboard’s four major segments (using non-medical, rule-based heuristics where applicable): (1) Current Health Score Card (BMI analysis, BMR & TDEE summary; include Metabolic Age as a non-medical heuristic), (2) Weight Loss Forecast showing trend/progress only with no target/special dates, (3) Personalized Macro Bucket (protein/carbs/fats targets and meal size range), and (4) Health Deficiencies prediction using rule-based non-medical heuristics.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/dashboard/HealthScoreCard.tsx",
+          "frontend/src/components/dashboard/WeightTrendForecast.tsx",
+          "frontend/src/components/dashboard/MacroBucketCard.tsx",
+          "frontend/src/components/dashboard/DeficiencyPredictionsCard.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/dashboard/HealthScoreCard.tsx",
+          "frontend/src/components/dashboard/MacroBucketCard.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-56",
+        "summary": "Add daily tracking features to the dashboard and persist them per user: daily macro breakdown (calories target vs achieved; protein/carbs/fats; fiber and sugar indicators including a clear 'Sugar: 0g' style indicator when applicable), and hydration tracker with a button to increment intake by 1 glass toward a daily goal derived from calculator hydration target.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/dashboard/DailyMacrosTracker.tsx",
+          "frontend/src/components/dashboard/HydrationTracker.tsx",
+          "frontend/src/lib/storage/perPrincipalStorage.ts",
+          "frontend/src/components/auth/LoginButton.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/dashboard/DailyMacrosTracker.tsx",
+          "frontend/src/components/dashboard/HydrationTracker.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-57",
+        "summary": "Add progress and interaction features to the dashboard and persist them per user: (a) weight log with a simple recent trend view, (b) weekly inch measurements inputs for waist and chest, (c) daily energy meter input (High/Medium/Low), (d) supplement reminders as an in-app checklist with at least one default reminder (e.g., 'Multivitamin after lunch'), (e) meal details as text-only entries with quantities for breakfast/lunch/dinner (no images/uploads), (f) next-day meal swap request input, and (g) 1–5 star meal feedback rating for the day.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/dashboard/WeightLog.tsx",
+          "frontend/src/components/dashboard/MeasurementsWeekly.tsx",
+          "frontend/src/components/dashboard/EnergyMeter.tsx",
+          "frontend/src/components/dashboard/SupplementChecklist.tsx",
+          "frontend/src/components/dashboard/MealsLog.tsx",
+          "frontend/src/components/dashboard/MealSwapRequest.tsx",
+          "frontend/src/components/dashboard/MealFeedbackStars.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/dashboard/WeightLog.tsx",
+          "frontend/src/components/dashboard/SupplementChecklist.tsx",
+          "frontend/src/components/dashboard/MealsLog.tsx",
+          "frontend/src/components/dashboard/MealSwapRequest.tsx",
+          "frontend/src/components/dashboard/MealFeedbackStars.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-58",
+        "summary": "Add an Education Corner / Daily Tip section on the dashboard that shows one neutral, English-only tip per day selected from a small built-in rotating list, and persist the displayed tip for that day for the user.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/dashboard/DailyTipCard.tsx",
+          "frontend/src/lib/tips/dailyTips.ts",
+          "frontend/src/pages/DashboardPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/dashboard/DailyTipCard.tsx",
+          "frontend/src/pages/DashboardPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-59",
+        "summary": "Add a 'What I Saved' insights section on the dashboard that computes neutral, English-only insights from tracked data (e.g., estimated calories saved vs target and an approximate fat-equivalent estimate), including a sugar avoided indicator based on logged sugar, without motivational language.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/dashboard/WhatISavedInsights.tsx",
+          "frontend/src/lib/insights/computeInsights.ts",
+          "frontend/src/pages/DashboardPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/DashboardPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-60",
+        "summary": "Implement subscription controls for subscribed users: Pause/Resume subscription status from the dashboard/profile, and persist subscription status changes per user for admin visibility.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/dashboard/SubscriptionControls.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/AdminPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/dashboard/SubscriptionControls.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/AdminPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-61",
+        "summary": "Create an Our Kitchen & Quality page that is strictly text + icons only (no images/videos) and communicates hygiene/quality proof points and certifications (e.g., FSSAI) using neutral English copy.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/KitchenQualityPage.tsx",
+          "frontend/src/components/marketing/Navbar.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/KitchenQualityPage.tsx",
+          "frontend/src/components/marketing/Navbar.tsx"
+        ]
+      },
+      {
+        "id": "REQ-62",
+        "summary": "Create a Support & Community page that includes: (a) a WhatsApp chat CTA implemented as a link (not an API integration), (b) an FAQ section, and (c) text-based placeholders for healthy recipes/blog content for SEO.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/SupportCommunityPage.tsx",
+          "frontend/src/components/marketing/Navbar.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/SupportCommunityPage.tsx",
+          "frontend/src/components/marketing/Navbar.tsx"
+        ]
+      },
+      {
+        "id": "REQ-63",
+        "summary": "Implement an Admin Panel (Internet Identity gated) that allows an admin to view daily orders/subscriptions, see delivery place/address and meal timing preferences, view a dispatch list, and view subscription status/expiry for each customer.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/AdminPage.tsx",
+          "frontend/src/components/auth/RequireAdmin.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/marketing/Navbar.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/AdminPage.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/components/marketing/Navbar.tsx"
+        ]
+      },
+      {
+        "id": "REQ-64",
+        "summary": "Implement Motoko backend persistence in the single main actor to store per-principal user profile (calculator baseline), subscription/plan selections (including delivery place/address and meal times), dashboard daily tracking entries, and admin-readable order/subscription summaries.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/frontend/canister.yaml",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/calculator/CalculatorForm.tsx",
+    "frontend/src/components/calculator/ResultsPanel.tsx",
+    "frontend/src/components/dashboard/DailyMacrosTracker.tsx",
+    "frontend/src/components/dashboard/DailyTipCard.tsx",
+    "frontend/src/components/dashboard/DashboardLayout.tsx",
+    "frontend/src/components/dashboard/HealthScoreCard.tsx",
+    "frontend/src/components/dashboard/HydrationTracker.tsx",
+    "frontend/src/components/dashboard/MacroBucketCard.tsx",
+    "frontend/src/components/dashboard/MealFeedbackStars.tsx",
+    "frontend/src/components/dashboard/MealSwapRequest.tsx",
+    "frontend/src/components/dashboard/MealsLog.tsx",
+    "frontend/src/components/dashboard/SubscriptionControls.tsx",
+    "frontend/src/components/dashboard/SupplementChecklist.tsx",
+    "frontend/src/components/dashboard/WeightLog.tsx",
+    "frontend/src/components/marketing/Navbar.tsx",
+    "frontend/src/components/sections/FooterSection.tsx",
+    "frontend/src/components/sections/HeroSection.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/calculator.ts",
+    "frontend/src/pages/AdminPage.tsx",
+    "frontend/src/pages/CalculatorPage.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/KitchenQualityPage.tsx",
+    "frontend/src/pages/PlansPage.tsx",
+    "frontend/src/pages/SupportCommunityPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

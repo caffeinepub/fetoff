@@ -1,0 +1,356 @@
+{
+  "kind": "build_request",
+  "title": "Complete FetOff 6-page routed site with plans, paid dashboard, admin, white/grey theme, and no images",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-48",
+      "text": "Convert the current single-page scroll-based marketing layout into a routed 6-page website with these routes: Home, AI Calculator, Subscription & Plans, User Dashboard/Profile, Our Kitchen & Quality, Support & Community. Update the navbar and all primary CTAs to use route navigation (not scroll-to-section).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "aapko total 6 main pages chahiye honge.",
+          "Proceed"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each of the 6 pages is accessible via a distinct route and via the navbar",
+        "No primary CTA relies on scroll-to-section behavior for core navigation",
+        "Directly visiting each route renders the expected page content"
+      ]
+    },
+    {
+      "id": "REQ-49",
+      "text": "Apply a clean, predominantly white UI with subtle grey detailing consistently across the entire frontend (backgrounds, typography, borders, cards, inputs, navbar, sections, and buttons) and remove any decorative textures/imagery usage so the site contains no images at all.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "No images"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No page renders any raster or vector images (including decorative backgrounds)",
+        "All pages visually follow a white + subtle grey system with consistent components",
+        "Existing generated texture assets are not referenced by the UI"
+      ]
+    },
+    {
+      "id": "REQ-50",
+      "text": "Ensure all user-facing copy across the entire site is English-only, neutral, and professional (including calculator results, plan descriptions, dashboard labels, kitchen/quality content, support content, and admin UI labels).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Use English for any user-facing text in the build request."
+        ]
+      },
+      "acceptanceCriteria": [
+        "No Hinglish or non-English UI strings appear in any page",
+        "No motivational/provocative phrasing is used in dashboard insights/forecasts"
+      ]
+    },
+    {
+      "id": "REQ-51",
+      "text": "Implement the AI Calculator as its own page: collect user inputs (age, weight, height, activity level, goal) and display results (BMI, BMR, TDEE, ideal weight, macro targets, hydration target) plus a plan recommendation, with a clear CTA to proceed to Subscription & Plans. Allow calculator usage without login, but show a clear prompt that saving requires login.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "AI Calculator Page (The Consultant)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Calculator can be used while logged out and produces results",
+        "Results view includes a plan recommendation and a CTA that navigates to Subscription & Plans",
+        "When logged out, UI indicates that saving/continuing to subscription requires sign-in"
+      ]
+    },
+    {
+      "id": "REQ-52",
+      "text": "Create a Subscription & Plans page with exactly three plans (Weekly Trial, 15-Days Start, Monthly Transformation), a veg vs non-veg toggle, and a checkout form that collects delivery place/address and user-entered meal timing preferences for breakfast/lunch/dinner. Persist the selection as a pending order/subscription record (no external payment gateway integration).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "3 Plans: Weekly Trial, 15-Days Start, aur Monthly Transformation.",
+          "Meal timings (breakfast / lunch / dinner) are entered by the user",
+          "Also user palce and time"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The page shows exactly 3 plan cards with selectable state",
+        "User can choose Veg or Non-Veg",
+        "Form includes delivery place/address and breakfast/lunch/dinner time inputs",
+        "Submitting creates/updates a pending subscription/order tied to the logged-in principal",
+        "If not logged in, user is prompted to sign in before persistence"
+      ]
+    },
+    {
+      "id": "REQ-53",
+      "text": "Implement Internet Identity gated access rules: (1) calculator is usable while logged out, (2) any persistence (plans, subscription status, dashboard tracking, admin) requires login, and (3) the User Dashboard/Profile page is accessible only when logged in AND when the user has an active subscription record; otherwise show an English-only access explanation and a link to Plans.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Internet Identity authentication",
+          "Paid User Dashboard/Profile (Login ke baad)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logged-out users can view Home/Calculator/Plans pages but cannot persist data",
+        "Dashboard route blocks access unless logged in with an active subscription",
+        "Blocked dashboard state provides a clear explanation and navigates to Plans"
+      ]
+    },
+    {
+      "id": "REQ-54",
+      "text": "Build the paid User Dashboard/Profile (Live Transformation Tracker) page with a 3-column layout: Left = Stats, Center = Today’s Nutrition, Right = Progress, using calculator output as the baseline for personalization.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Paid User Dashboard/Profile (The Progress Tracker)",
+          "3‑column layout (Stats / Today’s Nutrition / Progress)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard layout consistently renders 3 columns on desktop and collapses responsively on smaller screens",
+        "Baseline metrics shown on dashboard reflect the latest saved calculator profile for that user"
+      ]
+    },
+    {
+      "id": "REQ-55",
+      "text": "Implement the dashboard’s four major segments (using non-medical, rule-based heuristics where applicable): (1) Current Health Score Card (BMI analysis, BMR & TDEE summary; include Metabolic Age as a non-medical heuristic), (2) Weight Loss Forecast showing trend/progress only with no target/special dates, (3) Personalized Macro Bucket (protein/carbs/fats targets and meal size range), and (4) Health Deficiencies prediction using rule-based non-medical heuristics.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Health Score Card (BMI, BMR, TDEE, metabolic age – heuristic)",
+          "Weight trend forecast (no dates)",
+          "Personalized macro buckets",
+          "Health deficiency predictions (rule‑based, non‑medical)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Health Score Card renders BMI category plus BMR/TDEE and a labeled non-medical metabolic age heuristic",
+        "Forecast view shows progress/trend without any target date display",
+        "Macro Bucket shows P/C/F targets and a meal size range",
+        "Deficiency predictions are clearly labeled as non-medical and are rule-based"
+      ]
+    },
+    {
+      "id": "REQ-56",
+      "text": "Add daily tracking features to the dashboard and persist them per user: daily macro breakdown (calories target vs achieved; protein/carbs/fats; fiber and sugar indicators including a clear 'Sugar: 0g' style indicator when applicable), and hydration tracker with a button to increment intake by 1 glass toward a daily goal derived from calculator hydration target.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Daily Macros",
+          "Daily Macro-Breakdown (target vs achieved calories; P/C/F charts; fiber & zero-sugar indicators)",
+          "Hydration tracker (per‑glass increment)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can enter/update daily macro values and see target vs achieved",
+        "UI shows P/C/F plus fiber and sugar with a clear 0g indicator when zero",
+        "Hydration increment button increases today’s glass count and persists on refresh"
+      ]
+    },
+    {
+      "id": "REQ-57",
+      "text": "Add progress and interaction features to the dashboard and persist them per user: (a) weight log with a simple recent trend view, (b) weekly inch measurements inputs for waist and chest, (c) daily energy meter input (High/Medium/Low), (d) supplement reminders as an in-app checklist with at least one default reminder (e.g., 'Multivitamin after lunch'), (e) meal details as text-only entries with quantities for breakfast/lunch/dinner (no images/uploads), (f) next-day meal swap request input, and (g) 1–5 star meal feedback rating for the day.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Weight Graph",
+          "inch loss inputs",
+          "daily energy meter",
+          "Supplements checklist",
+          "Daily Menu: ... (with quantity in grams).",
+          "Meal swap request, feedback ratings",
+          "No images"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Weight entries persist and render a recent trend visualization",
+        "Waist and chest measurements are stored with weekly granularity",
+        "Energy meter selection persists per day",
+        "Supplement checklist includes at least one default item and can be marked complete for the day",
+        "Meals are text-only with quantity/description fields and no image UI exists",
+        "Meal swap request and star rating are stored for the applicable day"
+      ]
+    },
+    {
+      "id": "REQ-58",
+      "text": "Add an Education Corner / Daily Tip section on the dashboard that shows one neutral, English-only tip per day selected from a small built-in rotating list, and persist the displayed tip for that day for the user.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Education tip + “What I Saved” insights",
+          "Education Corner / Daily Tip"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A single tip is shown for the current day and does not change on refresh",
+        "Tips rotate across days from a predefined list",
+        "Tip content is neutral and professional"
+      ]
+    },
+    {
+      "id": "REQ-59",
+      "text": "Add a 'What I Saved' insights section on the dashboard that computes neutral, English-only insights from tracked data (e.g., estimated calories saved vs target and an approximate fat-equivalent estimate), including a sugar avoided indicator based on logged sugar, without motivational language.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "“What I Saved” insights"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Insights compute from the user’s persisted tracking data",
+        "Sugar avoided indicator is shown when sugar logged is zero/low, using neutral phrasing",
+        "No target dates or motivational language appears in this section"
+      ]
+    },
+    {
+      "id": "REQ-60",
+      "text": "Implement subscription controls for subscribed users: Pause/Resume subscription status from the dashboard/profile, and persist subscription status changes per user for admin visibility.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Pause/Resume Button: (Chutti ke liye).",
+          "Pause / Resume subscription"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can pause and resume their subscription from the dashboard/profile",
+        "Subscription status changes persist and are reflected in admin views"
+      ]
+    },
+    {
+      "id": "REQ-61",
+      "text": "Create an Our Kitchen & Quality page that is strictly text + icons only (no images/videos) and communicates hygiene/quality proof points and certifications (e.g., FSSAI) using neutral English copy.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Our Kitchen & Quality Page",
+          "No images"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Page contains no images or video embeds",
+        "Content includes hygiene/ingredients/certification proof points in neutral English"
+      ]
+    },
+    {
+      "id": "REQ-62",
+      "text": "Create a Support & Community page that includes: (a) a WhatsApp chat CTA implemented as a link (not an API integration), (b) an FAQ section, and (c) text-based placeholders for healthy recipes/blog content for SEO.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Direct WhatsApp Chat button.",
+          "FAQs (Common sawal-jawab).",
+          "Healthy Recipes aur Blogs (SEO ke liye)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "WhatsApp CTA is a simple outbound link",
+        "FAQs render as an expandable or clearly separated Q/A list",
+        "Blog/recipes area exists as text-based placeholders (no images)"
+      ]
+    },
+    {
+      "id": "REQ-63",
+      "text": "Implement an Admin Panel (Internet Identity gated) that allows an admin to view daily orders/subscriptions, see delivery place/address and meal timing preferences, view a dispatch list, and view subscription status/expiry for each customer.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Admin Panel ... Aaj total kitne orders hain. Kaunse address par kaunsa tiffin bhejna hai. Kis client ka subscription kab khatam ho raha hai."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin route is not accessible without login and admin authorization",
+        "Admin can view a list of orders/subscriptions with delivery place/address and breakfast/lunch/dinner times",
+        "Admin can view subscription status and expiry information",
+        "Dispatch list view is available for a selected day"
+      ]
+    },
+    {
+      "id": "REQ-64",
+      "text": "Implement Motoko backend persistence in the single main actor to store per-principal user profile (calculator baseline), subscription/plan selections (including delivery place/address and meal times), dashboard daily tracking entries, and admin-readable order/subscription summaries.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Motoko backend persistence for users, subscriptions, tracking, and admin"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Authenticated user data persists across sessions (calculator baseline, subscription, and dashboard tracking)",
+        "Admin queries can read aggregated order/subscription summaries needed for the admin panel",
+        "All backend logic remains within the single main actor file"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not add or render any images anywhere in the site (including decorative backgrounds, kitchen page, and meals/dashboard).",
+    "All user-facing text must be English-only, neutral, and professional.",
+    "Weight-loss forecast must not show any specific target/special date (trend/progress only).",
+    "Meal details must be text-only; do not implement meal photo upload/display.",
+    "Backend must remain a single Motoko actor (all logic in backend/main.mo); only add backend/migration.mo if required by a state upgrade.",
+    "Do not modify frontend paths listed as immutable in SYSTEM_CONTEXT (compose existing components instead).",
+    "Do not integrate external payment gateways (e.g., Razorpay/Paytm); store plan selection as pending subscription/order only."
+  ],
+  "nonGoals": [
+    "No third-party authentication providers (only Internet Identity).",
+    "No real-time features (no WebSockets/chat backends); WhatsApp is link-only.",
+    "No external databases or external backend services.",
+    "No push notifications, SMS, or email sending."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

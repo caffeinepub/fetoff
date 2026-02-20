@@ -1,0 +1,345 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-convert-the-current-single-page-scroll-based-marketing-layout-into-a-routed-6-page-website-with-these-routes-home-ai-calculator-subscription-plans-user-dashboard-profile-our-kitchen-quality-support-community-update-the-navbar-and-all-primary-ctas-to-use-route-navigation-not-scroll-to-section",
+      "featureTitle": "Convert the current single-page scroll-based marketing layout into a routed 6-page website with these routes: Home, AI Calculator, Subscription & Plans, User Dashboard/Profile, Our Kitchen & Quality, Support & Community. Update the navbar and all primary CTAs to use route navigation (not scroll-to-section).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/marketing/Navbar.tsx",
+        "frontend/src/components/sections/FooterSection.tsx",
+        "frontend/src/pages/CalculatorPage.tsx",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/KitchenQualityPage.tsx",
+        "frontend/src/pages/PlansPage.tsx",
+        "frontend/src/pages/SupportCommunityPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-48"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-clean-predominantly-white-ui-with-subtle-grey-detailing-consistently-across-the-entire-frontend-backgrounds-typography-borders-cards-inputs-navbar-sections-and-buttons-and-remove-any-decorative-textures-imagery-usage-so-the-site-contains-no-images-at-all",
+      "featureTitle": "Apply a clean, predominantly white UI with subtle grey detailing consistently across the entire frontend (backgrounds, typography, borders, cards, inputs, navbar, sections, and buttons) and remove any decorative textures/imagery usage so the site contains no images at all.",
+      "files": [
+        "frontend/src/components/sections/HeroSection.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-49"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-all-user-facing-copy-across-the-entire-site-is-english-only-neutral-and-professional-including-calculator-results-plan-descriptions-dashboard-labels-kitchen-quality-content-support-content-and-admin-ui-labels",
+      "featureTitle": "Ensure all user-facing copy across the entire site is English-only, neutral, and professional (including calculator results, plan descriptions, dashboard labels, kitchen/quality content, support content, and admin UI labels).",
+      "files": [
+        "frontend/src/components/calculator/CalculatorForm.tsx",
+        "frontend/src/components/calculator/ResultsPanel.tsx",
+        "frontend/src/components/sections/HeroSection.tsx",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/KitchenQualityPage.tsx",
+        "frontend/src/pages/SupportCommunityPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-50"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-ai-calculator-as-its-own-page-collect-user-inputs-age-weight-height-activity-level-goal-and-display-results-bmi-bmr-tdee-ideal-weight-macro-targets-hydration-target-plus-a-plan-recommendation-with-a-clear-cta-to-proceed-to-subscription-plans-allow-calculator-usage-without-login-but-show-a-clear-prompt-that-saving-requires-login",
+      "featureTitle": "Implement the AI Calculator as its own page: collect user inputs (age, weight, height, activity level, goal) and display results (BMI, BMR, TDEE, ideal weight, macro targets, hydration target) plus a plan recommendation, with a clear CTA to proceed to Subscription & Plans. Allow calculator usage without login, but show a clear prompt that saving requires login.",
+      "files": [
+        "frontend/src/components/calculator/CalculatorForm.tsx",
+        "frontend/src/components/calculator/ResultsPanel.tsx",
+        "frontend/src/pages/CalculatorPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-51"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-subscription-plans-page-with-exactly-three-plans-weekly-trial-15-days-start-monthly-transformation-a-veg-vs-non-veg-toggle-and-a-checkout-form-that-collects-delivery-place-address-and-user-entered-meal-timing-preferences-for-breakfast-lunch-dinner-persist-the-selection-as-a-pending-order-subscription-record-no-external-payment-gateway-integration",
+      "featureTitle": "Create a Subscription & Plans page with exactly three plans (Weekly Trial, 15-Days Start, Monthly Transformation), a veg vs non-veg toggle, and a checkout form that collects delivery place/address and user-entered meal timing preferences for breakfast/lunch/dinner. Persist the selection as a pending order/subscription record (no external payment gateway integration).",
+      "files": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/pages/PlansPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-52"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-internet-identity-gated-access-rules-1-calculator-is-usable-while-logged-out-2-any-persistence-plans-subscription-status-dashboard-tracking-admin-requires-login-and-3-the-user-dashboard-profile-page-is-accessible-only-when-logged-in-and-when-the-user-has-an-active-subscription-record-otherwise-show-an-english-only-access-explanation-and-a-link-to-plans",
+      "featureTitle": "Implement Internet Identity gated access rules: (1) calculator is usable while logged out, (2) any persistence (plans, subscription status, dashboard tracking, admin) requires login, and (3) the User Dashboard/Profile page is accessible only when logged in AND when the user has an active subscription record; otherwise show an English-only access explanation and a link to Plans.",
+      "files": [
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/PlansPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-53"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-paid-user-dashboard-profile-live-transformation-tracker-page-with-a-3-column-layout-left-stats-center-today-s-nutrition-right-progress-using-calculator-output-as-the-baseline-for-personalization",
+      "featureTitle": "Build the paid User Dashboard/Profile (Live Transformation Tracker) page with a 3-column layout: Left = Stats, Center = Today’s Nutrition, Right = Progress, using calculator output as the baseline for personalization.",
+      "files": [
+        "frontend/src/components/dashboard/DashboardLayout.tsx",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-54"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-dashboard-s-four-major-segments-using-non-medical-rule-based-heuristics-where-applicable-1-current-health-score-card-bmi-analysis-bmr-tdee-summary-include-metabolic-age-as-a-non-medical-heuristic-2-weight-loss-forecast-showing-trend-progress-only-with-no-target-special-dates-3-personalized-macro-bucket-protein-carbs-fats-targets-and-meal-size-range-and-4-health-deficiencies-prediction-using-rule-based-non-medical-heuristics",
+      "featureTitle": "Implement the dashboard’s four major segments (using non-medical, rule-based heuristics where applicable): (1) Current Health Score Card (BMI analysis, BMR & TDEE summary; include Metabolic Age as a non-medical heuristic), (2) Weight Loss Forecast showing trend/progress only with no target/special dates, (3) Personalized Macro Bucket (protein/carbs/fats targets and meal size range), and (4) Health Deficiencies prediction using rule-based non-medical heuristics.",
+      "files": [
+        "frontend/src/components/dashboard/HealthScoreCard.tsx",
+        "frontend/src/components/dashboard/MacroBucketCard.tsx",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-55"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-daily-tracking-features-to-the-dashboard-and-persist-them-per-user-daily-macro-breakdown-calories-target-vs-achieved-protein-carbs-fats-fiber-and-sugar-indicators-including-a-clear-sugar-0g-style-indicator-when-applicable-and-hydration-tracker-with-a-button-to-increment-intake-by-1-glass-toward-a-daily-goal-derived-from-calculator-hydration-target",
+      "featureTitle": "Add daily tracking features to the dashboard and persist them per user: daily macro breakdown (calories target vs achieved; protein/carbs/fats; fiber and sugar indicators including a clear 'Sugar: 0g' style indicator when applicable), and hydration tracker with a button to increment intake by 1 glass toward a daily goal derived from calculator hydration target.",
+      "files": [
+        "frontend/src/components/dashboard/DailyMacrosTracker.tsx",
+        "frontend/src/components/dashboard/HydrationTracker.tsx",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-56"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-progress-and-interaction-features-to-the-dashboard-and-persist-them-per-user-a-weight-log-with-a-simple-recent-trend-view-b-weekly-inch-measurements-inputs-for-waist-and-chest-c-daily-energy-meter-input-high-medium-low-d-supplement-reminders-as-an-in-app-checklist-with-at-least-one-default-reminder-e-g-multivitamin-after-lunch-e-meal-details-as-text-only-entries-with-quantities-for-breakfast-lunch-dinner-no-images-uploads-f-next-day-meal-swap-request-input-and-g-1-5-star-meal-feedback-rating-for-the-day",
+      "featureTitle": "Add progress and interaction features to the dashboard and persist them per user: (a) weight log with a simple recent trend view, (b) weekly inch measurements inputs for waist and chest, (c) daily energy meter input (High/Medium/Low), (d) supplement reminders as an in-app checklist with at least one default reminder (e.g., 'Multivitamin after lunch'), (e) meal details as text-only entries with quantities for breakfast/lunch/dinner (no images/uploads), (f) next-day meal swap request input, and (g) 1–5 star meal feedback rating for the day.",
+      "files": [
+        "frontend/src/components/dashboard/MealFeedbackStars.tsx",
+        "frontend/src/components/dashboard/MealSwapRequest.tsx",
+        "frontend/src/components/dashboard/MealsLog.tsx",
+        "frontend/src/components/dashboard/SupplementChecklist.tsx",
+        "frontend/src/components/dashboard/WeightLog.tsx",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-57"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-education-corner-daily-tip-section-on-the-dashboard-that-shows-one-neutral-english-only-tip-per-day-selected-from-a-small-built-in-rotating-list-and-persist-the-displayed-tip-for-that-day-for-the-user",
+      "featureTitle": "Add an Education Corner / Daily Tip section on the dashboard that shows one neutral, English-only tip per day selected from a small built-in rotating list, and persist the displayed tip for that day for the user.",
+      "files": [
+        "frontend/src/components/dashboard/DailyTipCard.tsx",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-58"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-what-i-saved-insights-section-on-the-dashboard-that-computes-neutral-english-only-insights-from-tracked-data-e-g-estimated-calories-saved-vs-target-and-an-approximate-fat-equivalent-estimate-including-a-sugar-avoided-indicator-based-on-logged-sugar-without-motivational-language",
+      "featureTitle": "Add a 'What I Saved' insights section on the dashboard that computes neutral, English-only insights from tracked data (e.g., estimated calories saved vs target and an approximate fat-equivalent estimate), including a sugar avoided indicator based on logged sugar, without motivational language.",
+      "files": [
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-59"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-subscription-controls-for-subscribed-users-pause-resume-subscription-status-from-the-dashboard-profile-and-persist-subscription-status-changes-per-user-for-admin-visibility",
+      "featureTitle": "Implement subscription controls for subscribed users: Pause/Resume subscription status from the dashboard/profile, and persist subscription status changes per user for admin visibility.",
+      "files": [
+        "frontend/src/components/dashboard/SubscriptionControls.tsx",
+        "frontend/src/pages/AdminPage.tsx",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-60"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-our-kitchen-quality-page-that-is-strictly-text-icons-only-no-images-videos-and-communicates-hygiene-quality-proof-points-and-certifications-e-g-fssai-using-neutral-english-copy",
+      "featureTitle": "Create an Our Kitchen & Quality page that is strictly text + icons only (no images/videos) and communicates hygiene/quality proof points and certifications (e.g., FSSAI) using neutral English copy.",
+      "files": [
+        "frontend/src/components/marketing/Navbar.tsx",
+        "frontend/src/pages/KitchenQualityPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-61"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-support-community-page-that-includes-a-a-whatsapp-chat-cta-implemented-as-a-link-not-an-api-integration-b-an-faq-section-and-c-text-based-placeholders-for-healthy-recipes-blog-content-for-seo",
+      "featureTitle": "Create a Support & Community page that includes: (a) a WhatsApp chat CTA implemented as a link (not an API integration), (b) an FAQ section, and (c) text-based placeholders for healthy recipes/blog content for SEO.",
+      "files": [
+        "frontend/src/components/marketing/Navbar.tsx",
+        "frontend/src/pages/SupportCommunityPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-62"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-admin-panel-internet-identity-gated-that-allows-an-admin-to-view-daily-orders-subscriptions-see-delivery-place-address-and-meal-timing-preferences-view-a-dispatch-list-and-view-subscription-status-expiry-for-each-customer",
+      "featureTitle": "Implement an Admin Panel (Internet Identity gated) that allows an admin to view daily orders/subscriptions, see delivery place/address and meal timing preferences, view a dispatch list, and view subscription status/expiry for each customer.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/marketing/Navbar.tsx",
+        "frontend/src/pages/AdminPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-63"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
